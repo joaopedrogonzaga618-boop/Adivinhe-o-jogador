@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acerte a Toupeira — Cruzeiro</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       TELA LOGIN
+  ══════════════════════════════ -->
+  <div id="tela-login">
+
+    <!-- Lado esquerdo: identidade do jogo -->
+    <div class="login-lado-esq">
+      <h1 class="login-titulo">
+        <span class="login-destaque">Toca Da Rapoza</span>
+      </h1>
+      <p class="login-desc">
+      </p>
+    </div>
+
+<!-- Lado direito: formulário -->
+    <div class="login-lado-dir">
+      <div class="login-card">
+        <h2 class="login-card-titulo">Acesso</h2>
+        <p class="login-card-sub">Digite a senha para entrar</p>
+
+        <div class="login-form">
+          <label class="login-label" for="input-senha">SENHA</label>
+          <div class="senha-wrap">
+            <input type="password" id="input-senha" class="login-input" placeholder="••••••••" maxlength="20" />
+            <button class="btn-olho" id="btn-olho" onclick="toggleSenha()" type="button">👁</button>
+          </div>
+          <p class="login-dica"> <em>Dica: Maior de Minas</em></p>
+          <p class="login-erro oculto" id="login-erro">Senha incorreta. Tente novamente.</p>
+          <button class="btn-primario" onclick="verificarSenha()">ENTRAR →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════
+       TELA LOBBY (configurar jogadores)
+  ══════════════════════════════ -->
+  <div id="tela-lobby" class="oculto">
+    <header class="lobby-header">
+      <div class="lobby-escudo"></div>
+      <div>
+        <h2 class="lobby-titulo">SALA DE JOGADORES</h2>
+        <p class="lobby-sub">Adicione até 4 jogadores para competir</p>
+      </div>
+    </header>
+
+    <div class="lobby-body">
+      <div class="jogadores-slots" id="jogadores-slots">
+        <!-- Slots gerados pelo JS -->
+      </div>
+
+      <button class="btn-add-jogador" id="btn-add" onclick="adicionarSlot()">+ ADICIONAR JOGADOR</button>
+
+      <div class="lobby-config">
+        <div class="config-item">
+          <label class="config-label">RODADAS POR JOGADOR</label>
+          <div class="config-opcoes" id="config-rodadas">
+            <button class="config-btn ativo" data-val="5" onclick="selecionarRodadas(this)">5</button>
+            <button class="config-btn" data-val="10" onclick="selecionarRodadas(this)">10</button>
+            <button class="config-btn" data-val="15" onclick="selecionarRodadas(this)">15</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primario" onclick="iniciarJogo()"> INICIAR PARTIDA</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       TELA JOGO
+  ══════════════════════════════ -->
+  <div id="tela-jogo" class="oculto">
+
+    <!-- HUD superior -->
+    <header class="hud">
+      <div class="hud-bloco">
+        <span class="hud-label">RODADA</span>
+        <span class="hud-valor" id="display-rodada">1/10</span>
+      </div>
+      <div class="hud-bloco hud-centro">
+        <span class="hud-jogador-atual" id="hud-jogador-atual">JOGADOR 1</span>
+        <span class="hud-label" style="margin-top:2px">VEZ DE</span>
+      </div>
+      <div class="hud-bloco hud-direita">
+        <span class="hud-label">PONTOS</span>
+        <span class="hud-valor amarelo" id="display-pontos">0</span>
+      </div>
+    </header>
+
+    <!-- Mini ranking ao vivo -->
+    <div class="ranking-vivo" id="ranking-vivo"></div>
+
+    <main class="jogo-area">
+
+      <!-- Camisa -->
+      <div class="camisa-wrap">
+        <div id="camisa-svg"></div>
+        <div class="camisa-numero" id="camisa-numero">?</div>
+        <div class="camisa-nome-reveal" id="camisa-nome-reveal"></div>
+      </div>
+
+      <!-- Dicas -->
+      <div class="dicas-lista" id="dicas-lista"></div>
+
+      <!-- Ação -->
+      <div class="acoes-dica">
+        <button id="btn-dica" onclick="revelarDica()">👁️ REVELAR PRÓXIMA DICA</button>
+        <span class="dica-contador" id="dica-contador">Dica 1 de 5</span>
+      </div>
+
+      <!-- Barra de tempo da rodada (Acerte a Toupeira) -->
+      <div class="tempo-barra-wrap">
+        <div class="tempo-barra" id="tempo-barra"></div>
+      </div>
+
+      <p class="instrucao-toupeira">🐹 Clique no número certo antes que a toupeira suma!</p>
+
+      <!-- Grade de buracos -->
+      <div class="buracos-grid" id="grade-buracos"></div>
+
+      <!-- Feedback -->
+      <div class="feedback-area" id="feedback-area"></div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════
+       TELA RANKING FINAL
+  ══════════════════════════════ -->
+  <div id="tela-ranking" class="oculto">
+    <div class="ranking-card">
+      <div class="ranking-topo">
+        <span class="ranking-badge">PLACAR FINAL</span>
+        <h2 class="ranking-titulo"> RESULTADO</h2>
+      </div>
+
+      <div class="ranking-lista" id="ranking-lista"></div>
+
+      <div class="ranking-rodape">
+        <button class="btn-primario" onclick="voltarLobby()">↩ JOGAR NOVAMENTE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
